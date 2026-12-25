@@ -1,0 +1,38 @@
+
+name: STARKARDA AI APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Projeyi indir
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: ZIP dosyasını çıkart
+        run: unzip STARKARDA_AI_Android_Project.zip
+
+      - name: APK oluştur
+        run: gradle -p STARKARDA_AI_Android assembleDebug
+
+      - name: APK dosyasını kaydet
+        uses: actions/upload-artifact@v4
+        with:
+          name: STARKARDA-AI-APK
+          path: STARKARDA_AI_Android/app/build/outputs/apk/debug/app-debug.apk
+
